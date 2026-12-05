@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8061a8">
+<meta name="description" content="Entre Nosotras: agenda, familia, economía y bienestar a tu ritmo.">
+<link rel="manifest" href="manifest.json">
+<title>Entre Nosotras</title>
+<style>
+:root{--ink:#332a3c;--muted:#81768b;--purple:#8061a8;--lav:#eee7f6;--pink:#f8e9ef;--cream:#fffaf7;--line:#eee7ef;--white:#fff;--green:#718d78;--shadow:0 10px 28px #4b315012}
+*{box-sizing:border-box}body{margin:0;background:#faf7fb;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:90px}
+header{padding:24px 20px 16px;background:linear-gradient(135deg,#eee7f6,#fff1f4);border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:.3px;font-size:20px;color:#61477e}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:21px}
+h1{font-size:25px;margin:22px 0 4px}p{line-height:1.45}.muted{color:var(--muted)}.small{font-size:12px}
+main{padding:18px 16px}.section{display:none}.section.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin:0 0 10px}.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.grow{flex:1}
+.pill{display:inline-flex;padding:7px 11px;border-radius:99px;background:var(--lav);color:#654c83;font-size:12px;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);background:#fff;border-radius:17px;padding:14px;text-align:left;color:var(--ink);min-height:105px}
+.tile b{display:block;margin:7px 0 3px}.tile span{font-size:22px}
+.primary{background:var(--purple);color:#fff;border:0;border-radius:13px;padding:11px 15px;font-weight:700}
+.secondary{background:var(--lav);color:#60467c;border:0;border-radius:12px;padding:10px 12px;font-weight:650}
+.danger{background:#fff0f1;color:#a24d5c;border:0;border-radius:10px;padding:8px 10px}
+input,textarea,select{width:100%;border:1px solid #e6ddea;background:#fff;border-radius:12px;padding:11px;color:var(--ink);margin:5px 0 10px}
+label{font-size:13px;font-weight:650;display:block}
+form{margin-top:12px}.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;gap:9px;align-items:center;padding:11px;border-radius:13px;background:#fcf9fd;border:1px solid var(--line)}
+.item .txt{flex:1;min-width:0}.item small{display:block;color:var(--muted)}.done{text-decoration:line-through;opacity:.55}
+.energy{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.energy button{border:1px solid #e6ddea;background:#fff;border-radius:13px;padding:12px 8px;color:var(--ink)}.energy button.selected{background:var(--lav);border-color:var(--purple);font-weight:700}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);background:#fffefaed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px max(8px,env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#887d91;font-size:10px;padding:5px 1px}nav button.active{color:var(--purple);font-weight:800}nav span{display:block;font-size:20px;margin-bottom:2px}
+.money{font-size:27px;font-weight:800;color:var(--purple)}.notice{background:#f7f1fb;border-radius:14px;padding:12px;font-size:13px;color:#604c70}
+.empty{padding:18px;text-align:center;color:var(--muted);background:#fcf9fd;border-radius:14px}
+footer{text-align:center;color:#9a8fa0;font-size:11px;padding:10px}
+@media(min-width:600px){main{padding:22px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="top"><div><div class="brand">✿ ENTRE NOSOTRAS</div><div class="sub">Tu vida, tus tiempos, tu equilibrio</div></div><div class="avatar">🌷</div></div>
+ <h1 id="greeting">Hola, bienvenida</h1><div class="muted" id="today"></div>
+</header>
+<main>
+<section id="inicio" class="section active">
+ <div class="card">
+  <div class="row between"><h2>Tu día, a tu ritmo</h2><span class="pill">Mi espacio</span></div>
+  <p class="muted small">No tienes que hacerlo todo. Elige lo que de verdad importa hoy.</p>
+  <div class="row between"><div><div class="small muted">Tareas pendientes</div><div class="money" id="pendingCount">0</div></div><button class="primary" onclick="show('agenda')">Organizar mi día</button></div>
+ </div>
+ <div class="card">
+  <h2>🌿 Modo Respiro</h2><p class="small muted">¿Cómo está tu energía hoy?</p>
+  <div class="energy" id="energyChoices">
+   <button data-energy="Tengo energía">☀️ Tengo energía</button><button data-energy="A medio gas">🌤️ A medio gas</button><button data-energy="Necesito ir despacio">🌥️ Necesito ir despacio</button><button data-energy="Estoy desbordada">💜 Estoy desbordada</button>
+  </div><p id="respiroText" class="notice">Elige cómo te encuentras y adaptaremos tus prioridades.</p>
+ </div>
+ <div class="grid">
+  <button class="tile" onclick="show('agenda')"><span>🗓️</span><b>Mi agenda</b><small class="muted">Tareas y citas</small></button>
+  <button class="tile" onclick="show('familia')"><span>🏡</span><b>Mi familia</b><small class="muted">Organización compartida</small></button>
+  <button class="tile" onclick="show('dinero')"><span>💶</span><b>Mi dinero</b><small class="muted">Gastos y presupuesto</small></button>
+  <button class="tile" onclick="show('bienestar')"><span>🌸</span><b>Mi bienestar</b><small class="muted">Hábitos y emociones</small></button>
+ </div>
+</section>
+<section id="agenda" class="section">
+ <div class="row between"><h2>🗓️ Mi agenda</h2><span class="pill">A tu manera</span></div>
+ <div class="card"><h2>Añadir una tarea o cita</h2>
+  <form id="taskForm"><label>¿Qué necesitas recordar?</label><input id="taskName" required maxlength="100" placeholder="Ej. Pedir cita médica">
+  <label>Fecha</label><input id="taskDate" type="date">
+  <label>Prioridad</label><select id="taskPriority"><option>Normal</option><option>Importante</option><option>Puede esperar</option></select>
+  <button class="primary" type="submit">Guardar tarea</button></form>
+ </div><div class="card"><h2>Mis tareas</h2><div id="taskList" class="list"></div></div>
+</section>
+<section id="familia" class="section">
+ <h2>🏡 Mi familia</h2><div class="card"><h2>Pequeña organización familiar</h2><p class="muted small">Anota compras, actividades, cumpleaños y recados. En esta primera versión los datos quedan guardados en este dispositivo.</p>
+ <form id="familyForm"><label>Actividad o recordatorio</label><input id="familyName" required placeholder="Ej. Reunión del colegio"><label>Fecha</label><input id="familyDate" type="date"><button class="primary">Añadir</button></form></div>
+ <div class="card"><h2>Calendario familiar</h2><div id="familyList" class="list"></div></div>
+</section>
+<section id="dinero" class="section">
+ <h2>💶 Mi dinero</h2><div class="card"><div class="small muted">Balance registrado este mes</div><div class="money" id="balance">0,00 €</div><div class="small muted">Ingresos menos gastos que hayas anotado</div></div>
+ <div class="card"><h2>Registrar movimiento</h2><form id="moneyForm"><label>Concepto</label><input id="moneyName" required placeholder="Ej. Compra semanal"><label>Importe (€)</label><input id="moneyAmount" type="number" min="0.01" step="0.01" required placeholder="0,00"><label>Tipo</label><select id="moneyType"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select><button class="primary">Guardar movimiento</button></form></div>
+ <div class="card"><h2>Movimientos</h2><div id="moneyList" class="list"></div></div>
+</section>
+<section id="bienestar" class="section">
+ <h2>🌸 Mi bienestar</h2><div class="card"><h2>Un momento para ti</h2><p class="muted">¿Cómo te sientes hoy?</p><select id="mood"><option>😊 Bien</option><option>🙂 Tranquila</option><option>😐 Normal</option><option>😔 Triste</option><option>😣 Estresada</option><option>🥱 Cansada</option></select><label>Una nota para ti (opcional)</label><textarea id="moodNote" rows="3" placeholder="Hoy necesito..."></textarea><button class="primary" onclick="saveMood()">Guardar mi registro</button><p id="moodSaved" class="small muted"></p></div>
+ <div class="card"><h2>Mis pequeños hábitos</h2><form id="habitForm"><label>Hábito que quieres cuidar</label><input id="habitName" required placeholder="Ej. Beber agua"><button class="primary">Añadir hábito</button></form><div id="habitList" class="list"></div></div>
+ <div class="notice">Esta sección es un diario personal de bienestar, no una herramienta de diagnóstico ni un tratamiento médico.</div>
+</section>
+<section id="ajustes" class="section">
+ <h2>⚙️ Ajustes</h2><div class="card"><h2>Tu espacio personal</h2><label>¿Cómo quieres que te llamemos?</label><input id="userName" placeholder="Tu nombre"><button class="primary" onclick="saveName()">Guardar nombre</button></div>
+ <div class="card"><h2>Tus datos</h2><p class="small muted">Los datos se guardan localmente en este navegador. No se envían a ningún servidor.</p><button class="secondary" onclick="exportData()">Exportar mis datos</button> <button class="danger" onclick="clearData()">Borrar todos mis datos</button></div>
+</section>
+<footer>ENTRE NOSOTRAS · Una herramienta para organizarte sin exigirte de más.</footer>
+</main>
+<nav>
+ <button class="active" data-page="inicio"><span>⌂</span>Inicio</button>
+ <button data-page="agenda"><span>▦</span>Agenda</button>
+ <button data-page="familia"><span>⌂</span>Familia</button>
+ <button data-page="dinero"><span>€</span>Dinero</button>
+ <button data-page="bienestar"><span>♡</span>Bienestar</button>
+</nav>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('en_'+k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem('en_'+k,JSON.stringify(v));
+let tasks=get('tasks'), family=get('family'), money=get('money'), habits=get('habits'), energy=get('energy','');
+function show(page){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+$('today').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+function greet(){let n=get('name','');$('greeting').textContent=n?`Hola, ${n}`:'Hola, bienvenida';$('userName').value=n}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('pendingCount').textContent=tasks.filter(t=>!t.done).length;
+ $('taskList').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="item"><input aria-label="Completar tarea" style="width:auto;margin:0" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><div class="txt ${t.done?'done':''}">${safe(t.name)}<small>${safe(t.date||'Sin fecha')} · ${safe(t.priority)}</small></div><button class="danger" onclick="deleteItem('tasks',${i})">×</button></div>`).join(''):'<div class="empty">Todavía no hay tareas. Añade la primera cuando quieras.</div>';
+ $('familyList').innerHTML=family.length?family.map((t,i)=>`<div class="item"><div class="txt">${safe(t.name)}<small>${safe(t.date||'Sin fecha')}</small></div><button class="danger" onclick="deleteItem('family',${i})">×</button></div>`).join(''):'<div class="empty">No hay recordatorios familiares todavía.</div>';
+ $('moneyList').innerHTML=money.length?money.map((m,i)=>`<div class="item"><div class="txt">${safe(m.name)}<small>${m.type==='ingreso'?'Ingreso':'Gasto'}</small></div><b style="color:${m.type==='ingreso'?'#557d60':'#a65d69'}">${m.type==='ingreso'?'+':'−'}${Number(m.amount).toFixed(2).replace('.',',')} €</b><button class="danger" onclick="deleteItem('money',${i})">×</button></div>`).join(''):'<div class="empty">Registra tus ingresos y gastos para ver tu balance.</div>';
+ let bal=money.reduce((a,m)=>a+(m.type==='ingreso'?1:-1)*Number(m.amount),0);$('balance').textContent=bal.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+ $('habitList').innerHTML=habits.length?habits.map((h,i)=>`<div class="item"><input type="checkbox" style="width:auto;margin:0" ${h.done?'checked':''} onchange="toggleHabit(${i})"><div class="txt ${h.done?'done':''}">${safe(h.name)}</div><button class="danger" onclick="deleteItem('habits',${i})">×</button></div>`).join(''):'<div class="empty">Empieza con un hábito pequeño y posible.</div>';
+}
+function deleteItem(k,i){let a=get(k);a.splice(i,1);put(k,a);({tasks:tasks,family:family,money:money,habits:habits}[k]=a);render()}
+function toggleTask(i){tasks[i].done=!tasks[i].done;put('tasks',tasks);render()}
+function toggleHabit(i){habits[i].done=!habits[i].done;put('habits',habits);render()}
+$('taskForm').onsubmit=e=>{e.preventDefault();tasks.push({name:$('taskName').value.trim(),date:$('taskDate').value,priority:$('taskPriority').value,done:false});put('tasks',tasks);e.target.reset();render()};
+$('familyForm').onsubmit=e=>{e.preventDefault();family.push({name:$('familyName').value.trim(),date:$('familyDate').value});put('family',family);e.target.reset();render()};
+$('moneyForm').onsubmit=e=>{e.preventDefault();money.push({name:$('moneyName').value.trim(),amount:Number($('moneyAmount').value),type:$('moneyType').value});put('money',money);e.target.reset();render()};
+$('habitForm').onsubmit=e=>{e.preventDefault();habits.push({name:$('habitName').value.trim(),done:false});put('habits',habits);e.target.reset();render()};
+document.querySelectorAll('[data-energy]').forEach(b=>b.addEventListener('click',()=>{energy=b.dataset.energy;put('energy',energy);document.querySelectorAll('[data-energy]').forEach(x=>x.classList.toggle('selected',x===b));let msg={'Tengo energía':'¡Aprovecha tu impulso! Elige hasta tres prioridades importantes.','A medio gas':'Ve paso a paso. Escoge dos tareas realistas y deja espacio para descansar.','Necesito ir despacio':'Hoy basta con una prioridad pequeña. Lo demás puede esperar.','Estoy desbordada':'Pausa. Respira. Elige solo lo imprescindible y pide ayuda si la necesitas.'};$('respiroText').textContent=msg[energy]}));
+function saveMood(){let logs=get('moods');logs.push({date:new Date().toISOString(),mood:$('mood').value,note:$('moodNote').value});put('moods',logs);$('moodNote').value='';$('moodSaved').textContent='Tu registro se ha guardado en este dispositivo.'}
+function saveName(){put('name',$('userName').value.trim());greet();alert('Nombre guardado.')}
+function exportData(){let data={tasks,family,money,habits,moods:get('moods'),name:get('name','')};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='mis-datos-entre-nosotras.json';a.click();URL.revokeObjectURL(a.href)}
+function clearData(){if(confirm('¿Seguro que quieres borrar todos los datos guardados en este dispositivo?')){Object.keys(localStorage).filter(k=>k.startsWith('en_')).forEach(k=>localStorage.removeItem(k));location.reload()}}
+function init(){greet();render();if(energy){let b=[...document.querySelectorAll('[data-energy]')].find(x=>x.dataset.energy===energy);if(b)b.click()}}
+init();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
